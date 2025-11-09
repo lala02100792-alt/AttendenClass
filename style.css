@@ -1,0 +1,330 @@
+/* Google Font Import */
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --bg-color: #f0f2f5;
+    --card-bg: #ffffff;
+    --font-color: #333;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Kantumruy Pro', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    animation: fadeInDown 0.5s ease;
+}
+
+/* --- Card Styling --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-top: 4px solid var(--primary-color);
+    animation: fadeInUp 0.5s ease;
+}
+
+.card.attendance-card { border-top-color: var(--success-color); }
+.card.report-card { border-top-color: var(--secondary-color); }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.summary-stats {
+    display: flex;
+    gap: 15px;
+    font-weight: 500;
+}
+.stat-present { color: var(--success-color); }
+.stat-absent { color: var(--danger-color); }
+.stat-present i, .stat-absent i { margin-right: 5px; }
+
+/* --- Form Styling --- */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.form-group i {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.form-row .form-group {
+    flex: 1;
+}
+
+input[type="time"],
+input[type="date"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Kantumruy Pro', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Important */
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+}
+
+/* --- Student List --- */
+#student-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.student-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.student-item.present {
+    background: #e9f7ef;
+    border-left: 5px solid var(--success-color);
+}
+.student-item.absent {
+    background: #fdeeee;
+    border-left: 5px solid var(--danger-color);
+}
+.student-name {
+    font-weight: 500;
+}
+.student-item .button-group {
+    display: flex;
+    gap: 8px;
+}
+
+/* --- Button Styling --- */
+.btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: 'Kantumruy Pro', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+.btn i { margin-right: 5px; }
+
+.btn-present {
+    background-color: var(--success-color);
+    color: white;
+}
+.btn-present:hover { background-color: #218838; }
+
+.btn-absent {
+    background-color: var(--danger-color);
+    color: white;
+}
+.btn-absent:hover { background-color: #c82333; }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover { background-color: #0069d9; }
+
+/* Active state for buttons */
+.student-item.present .btn-present,
+.student-item.absent .btn-absent {
+    opacity: 1;
+    font-weight: 700;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+.student-item.present .btn-absent,
+.student-item.absent .btn-present {
+    opacity: 0.5;
+    background-color: #ccc;
+}
+
+/* --- Report Card --- */
+textarea#report-output {
+    width: 100%;
+    background-color: var(--dark-color);
+    color: #f0f0f0;
+    font-family: monospace;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    padding: 15px;
+    box-sizing: border-box;
+    border: none;
+    margin-bottom: 15px;
+}
+
+.btn-copy {
+    position: relative;
+    background-color: #5a6268;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+}
+.btn-copy:hover { background-color: var(--dark-color); }
+
+.copy-success-toast {
+    visibility: hidden;
+    position: absolute;
+    background-color: var(--success-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.copy-success-toast.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* --- Modal Styling --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    max-width: 450px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+.modal-close {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.modal-content h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+.modal-content p { margin-bottom: 15px; }
+.modal-content input { width: 100%; }
+.modal-content button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+}
+
+/* --- Loader --- */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.loader-spinner {
+    border: 8px solid var(--bg-color);
+    border-top: 8px solid var(--primary-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+.loader-overlay p {
+    margin-top: 15px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+/* --- Animations --- */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

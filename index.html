@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>បញ្ជើវត្តមានថ្នាក់</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-clipboard-user"></i> បញ្ជើវត្តមានថ្នាក់</h1>
+        </header>
+
+        <div id="loader" class="loader-overlay">
+            <div class="loader-spinner"></div>
+            <p>កំពុងទាញទិន្នន័យពី Google Sheet...</p>
+        </div>
+
+        <main id="main-content" style="display: none;">
+            <div class="card setup-card">
+                <h2><i class="fa-solid fa-gear"></i> ការកំណត់ថ្នាក់</h2>
+                <div class="form-group">
+                    <label for="subject-select"><i class="fa-solid fa-book"></i> មុខវិជ្ជាសិក្សា</label>
+                    <select id="subject-select">
+                        <option value="">សូមជ្រើសរើស...</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="time-in"><i class="fa-solid fa-clock"></i> ម៉ោងចូល</label>
+                        <input type="time" id="time-in">
+                    </div>
+                    <div class="form-group">
+                        <label for="time-out"><i class="fa-solid fa-clock"></i> ម៉ោងចេញ</label>
+                        <input type="time" id="time-out">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="date-picker"><i class="fa-solid fa-calendar-days"></i> កាលបរិច្ឆេទ</label>
+                    <input type="date" id="date-picker">
+                </div>
+            </div>
+
+            <div class="card attendance-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-users"></i> បញ្ជីឈ្មោះ (សរុប: <span id="total-count">0</span>)</h2>
+                    <div class="summary-stats">
+                        <span class="stat-present"><i class="fa-solid fa-circle-check"></i> វត្តមាន: <span id="present-count">0</span></span>
+                        <span class="stat-absent"><i class="fa-solid fa-circle-xmark"></i> អវត្តមាន: <span id="absent-count">0</span></span>
+                    </div>
+                </div>
+                <div id="student-list-container">
+                    </div>
+            </div>
+
+            <div class="card report-card">
+                <h2><i class="fa-solid fa-file-lines"></i> របាយការណ៍សង្ខេប</h2>
+                <textarea id="report-output" readonly rows="15"></textarea>
+                <button id="copy-button" class="btn btn-copy">
+                    <i class="fa-solid fa-copy"></i> ចម្លងទិន្នន័យ
+                    <span id="copy-success" class="copy-success-toast">បានចម្លង!</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <div id="reason-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3><i class="fa-solid fa-circle-question"></i> បញ្ចូលមូលហេតុអវត្តមាន</h3>
+            <p>សម្រាប់: <strong id="modal-student-name"></strong></p>
+            <input type="text" id="reason-input" placeholder="ឧ: ឈឺ, ជាប់ធុរៈ...">
+            <button id="save-reason-btn" class="btn btn-primary"><i class="fa-solid fa-save"></i> រក្សាទុក</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
